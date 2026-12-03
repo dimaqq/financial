@@ -99,7 +99,9 @@ def main(filename: str, stock: str, mode: Literal["Cash", "CDP", "SRS"] = "Cash"
     with shelve.open('rates.db') as db:
         if not db:
             data = csv.reader(open("Mizuho fx quote.csv"))
-            head = next(data)
+            head = ""
+            while "USD" not in head:
+                head = next(data)
             currency_index = {tag: i for i, tag in enumerate(head)}
             currencies = {tag: {} for tag in "EUR USD SGD".split()}
             for row in data:
